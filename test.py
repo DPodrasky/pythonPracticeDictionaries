@@ -25,37 +25,25 @@ specOps = [
     }
 ]
 
-print("The following are the members of the specOps team:")
+print("Here are the current members of the special operations team: ")
 for member in specOps:
-    print(f"Name: {member["name"]}, Position: {member["position"]}")
+    print(f"{member['rank']} {member['name']}: {member['position']}")
+statusCheck = input("Check the health status of the team? (y/n): ")
+statusCheck = statusCheck.lower()
+if statusCheck == "y":
+    for member in specOps:
+        print(f"{member['rank']} {member['name']}: {member['health']}")
+else:
+    print("Health status check skipped.")
 
-print("Nightclaw was killed in action.")
+print("Nightclaw was injured.")
 for member in specOps:
     if member["name"] == "Nightclaw":
-        specOps.remove(member)
+        member["health"] -= 25
         break
-print("The updated specOps team is:")
+print("Current health status of the team:")
 for member in specOps:
-    print(f"Name: {member['name']}, Position: {member['position']}")    
-print("We have recruited a new medic!")
-specOps.append({
-    "name": "Frostbite",
-    "position": "Medic",
-    "rank": "Lieutenant",
-    "health": 100
-})
-print("The updated specOps team is:")
-for member in specOps:
-    print(f"Name: {member['name']}, Position: {member['position']}")    
-
-print("Ironclad was injured in action.")
-for member in specOps:
-    if member["name"] == "Ironclad":
-        member["health"] -= 50
-        break
-print("The updated specOps team is:")
-for member in specOps:
-    print(f"Name: {member['name']}, Position: {member['position']}, Health: {member['health']}")
+    print(f"{member['rank']} {member['name']}: {member['health']}")
     
 
 
